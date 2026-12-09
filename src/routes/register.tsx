@@ -19,6 +19,8 @@ import {
   loadSiteSettings,
   type SiteSettings,
 } from "@/lib/site-settings";
+import { useLanguage } from "@/lib/language";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -34,7 +36,7 @@ export const Route = createFileRoute("/register")({
   head: () => ({
     meta: [
       {
-        title: "Volunteer Registration — Rafeeq | Jamiat Ulama-i-Hind",
+        title: "Volunteer Registration — Rafiq | Jamiat Ulama-i-Hind",
       },
       {
         name: "description",
@@ -155,6 +157,7 @@ const INITIAL_FORM: RafeeqFormDraft = {
 };
 
 function RafeeqRegisterPage() {
+  const { t } = useLanguage();
   const [settings, setSettings] = useState<SiteSettings>(DEFAULT_SITE_SETTINGS);
   const [form, setForm] = useState<RafeeqFormDraft>(INITIAL_FORM);
   const [sameAsCalling, setSameAsCalling] = useState(false);
@@ -207,7 +210,7 @@ function RafeeqRegisterPage() {
       for (const issue of parsed.error.issues) {
         const pathKey = issue.path[0] as keyof RafeeqFieldErrors | undefined;
         if (pathKey && !errs[pathKey]) {
-          errs[pathKey] = issue.message;
+          errs[pathKey] = t(issue.message);
         }
       }
       setFieldErrors(errs);
@@ -221,8 +224,8 @@ function RafeeqRegisterPage() {
     } catch (err) {
       setSubmitError(
         err instanceof Error
-          ? err.message
-          : "Unable to submit your registration. Please try again.",
+          ? t(err.message)
+          : t("Unable to submit your registration. Please try again."),
       );
     } finally {
       setSubmitting(false);
@@ -258,20 +261,20 @@ function RafeeqRegisterPage() {
             </a>
           </div>
           <span className="text-emerald-200/90">
-            Volunteer Enrollment • {settings.orgSubtitle}
+            {t("Volunteer Enrollment • Jamiat Ulama-i-Hind")}
           </span>
         </div>
       </div>
 
       {/* Main Sticky Institutional Header */}
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
-        <div className="mx-auto flex w-full max-w-7xl flex-row items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+        <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <Link to="/" className="flex items-center gap-3 min-w-0">
             {settings.logoUrl ? (
               <div className="flex size-10 sm:size-11 shrink-0 items-center justify-center rounded-xl bg-[#0B4F32] p-1.5 shadow-xs">
                 <img
                   src={settings.logoUrl || "/favicon.png"}
-                  alt={settings.orgSubtitle}
+                  alt={t(settings.orgSubtitle)}
                   className="h-full w-full object-contain"
                 />
               </div>
@@ -282,30 +285,35 @@ function RafeeqRegisterPage() {
             )}
             <div className="min-w-0">
               <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#0B4F32] whitespace-nowrap truncate">
-                {settings.orgSubtitle}
+                {t(settings.orgSubtitle)}
               </p>
               <p
                 className="text-base sm:text-xl font-bold leading-tight text-slate-900 truncate"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                <span className="whitespace-nowrap">{settings.portalTitle}</span>{" "}
+                <span className="whitespace-nowrap">
+                  {t(settings.portalTitle)}
+                </span>{" "}
                 <span className="hidden sm:inline font-normal text-slate-500 text-base sm:text-lg whitespace-nowrap">
-                  | {settings.portalTagline}
+                  | {t(settings.portalTagline)}
                 </span>
               </p>
             </div>
           </Link>
 
-          <Button
-            asChild
-            variant="outline"
-            className="h-10 shrink-0 border-slate-300 bg-white px-4 text-sm font-semibold rounded-lg"
-          >
-            <Link to="/">
-              <ArrowLeft className="mr-1.5 size-4" />
-              Back to Home
-            </Link>
-          </Button>
+          <div className="flex shrink-0 items-center gap-2">
+            <LanguageSwitcher />
+            <Button
+              asChild
+              variant="outline"
+              className="h-10 shrink-0 border-slate-300 bg-white px-3 sm:px-4 text-sm font-semibold rounded-lg"
+            >
+              <Link to="/">
+                <ArrowLeft className="mr-1.5 size-4" />
+                {t("Back to Home")}
+              </Link>
+            </Button>
+          </div>
         </div>
       </header>
 
@@ -314,17 +322,18 @@ function RafeeqRegisterPage() {
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
           <div className="border-b border-slate-200 bg-[#0B4F32] px-5 py-6 sm:px-8 sm:py-7 text-white">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#E6C65C]">
-              Volunteer Enrollment
+              {t("Volunteer Enrollment")}
             </p>
             <h1
               className="mt-1 text-2xl sm:text-3xl font-bold"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Rafeeq Volunteer Registration Form
+              {t("Rafiq Volunteer Registration Form")}
             </h1>
             <p className="mt-1 text-sm sm:text-base text-emerald-100/90">
-              Please fill in all 15 details accurately so our local unit can
-              connect with you.
+              {t(
+                "Please fill in all 15 details accurately so our local unit can connect with you.",
+              )}
             </p>
           </div>
 
@@ -338,19 +347,21 @@ function RafeeqRegisterPage() {
                   className="text-2xl font-bold text-slate-900"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
-                  JazakAllah Khair! Registration Received
+                  {t("JazakAllah Khair! Registration Received")}
                 </h2>
                 <p className="mx-auto max-w-xl text-sm sm:text-base text-slate-600">
-                  Thank you, <strong>{form.fullName}</strong>. Your details have
-                  been registered with the {settings.orgSubtitle} Rafeeq
-                  Volunteer Network for{" "}
+                  {t("Thank you, ")}
+                  <strong>{form.fullName}</strong>
+                  {t(". Your details have been registered with the ")}
+                  {t(settings.orgSubtitle)} {t("Rafiq Volunteer Network for ")}
                   <strong>
                     {form.city}, {form.state}
                   </strong>
                   .
                 </p>
                 <p className="text-xs text-slate-500">
-                  Reference ID: <span className="font-mono">{submittedId}</span>
+                  {t("Reference ID: ")}
+                  <span className="font-mono">{submittedId}</span>
                 </p>
                 <div className="pt-3 flex flex-col sm:flex-row justify-center gap-3">
                   <Button
@@ -359,13 +370,13 @@ function RafeeqRegisterPage() {
                     onClick={handleResetForAnother}
                     className="h-10 px-5 text-sm justify-center rounded-lg"
                   >
-                    Register Another Volunteer
+                    {t("Register Another Volunteer")}
                   </Button>
                   <Button
                     asChild
                     className="h-10 px-5 text-sm bg-[#0B4F32] hover:bg-[#083D26] text-white justify-center rounded-lg"
                   >
-                    <Link to="/">Return to Home Page</Link>
+                    <Link to="/">{t("Return to Home Page")}</Link>
                   </Button>
                 </div>
               </div>
@@ -374,50 +385,50 @@ function RafeeqRegisterPage() {
                 {/* Group 1 */}
                 <div className="space-y-4">
                   <h2 className="border-b border-slate-200 pb-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#0B4F32]">
-                    1. Personal &amp; Contact Information
+                    {t("1. Personal & Contact Information")}
                   </h2>
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     <div className="space-y-1.5 sm:col-span-2 lg:col-span-1">
                       <Label htmlFor="fullName" className="text-sm font-semibold">
-                        1. Full Name *
+                        {t("1. Full Name *")}
                       </Label>
                       <Input
                         id="fullName"
-                        placeholder="Enter your full name"
+                        placeholder={t("Enter your full name")}
                         value={form.fullName}
                         onChange={(e) => updateField("fullName", e.target.value)}
                         className="h-10 text-sm"
                       />
                       {fieldErrors.fullName && (
                         <p className="text-xs text-destructive">
-                          {fieldErrors.fullName}
+                          {t(fieldErrors.fullName)}
                         </p>
                       )}
                     </div>
 
                     <div className="space-y-1.5">
                       <Label htmlFor="email" className="text-sm font-semibold">
-                        2. Email Address *
+                        {t("2. Email Address *")}
                       </Label>
                       <Input
                         id="email"
                         type="email"
-                        placeholder="name@example.com"
+                        placeholder={t("name@example.com")}
                         value={form.email}
                         onChange={(e) => updateField("email", e.target.value)}
                         className="h-10 text-sm"
                       />
                       {fieldErrors.email && (
                         <p className="text-xs text-destructive">
-                          {fieldErrors.email}
+                          {t(fieldErrors.email)}
                         </p>
                       )}
                     </div>
 
                     <div className="space-y-1.5">
                       <Label htmlFor="dob" className="text-sm font-semibold">
-                        3. Date of Birth *
+                        {t("3. Date of Birth *")}
                       </Label>
                       <Input
                         id="dob"
@@ -428,7 +439,7 @@ function RafeeqRegisterPage() {
                       />
                       {fieldErrors.dob && (
                         <p className="text-xs text-destructive">
-                          {fieldErrors.dob}
+                          {t(fieldErrors.dob)}
                         </p>
                       )}
                     </div>
@@ -438,7 +449,7 @@ function RafeeqRegisterPage() {
                         htmlFor="callingPhone"
                         className="text-sm font-semibold"
                       >
-                        4. Calling Phone Number *
+                        {t("4. Calling Phone Number *")}
                       </Label>
                       <Input
                         id="callingPhone"
@@ -452,7 +463,7 @@ function RafeeqRegisterPage() {
                       />
                       {fieldErrors.callingPhone && (
                         <p className="text-xs text-destructive">
-                          {fieldErrors.callingPhone}
+                          {t(fieldErrors.callingPhone)}
                         </p>
                       )}
                     </div>
@@ -463,7 +474,7 @@ function RafeeqRegisterPage() {
                           htmlFor="whatsappPhone"
                           className="text-sm font-semibold"
                         >
-                          5. WhatsApp Number *
+                          {t("5. WhatsApp Number *")}
                         </Label>
                         <label className="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-600 cursor-pointer">
                           <input
@@ -474,7 +485,7 @@ function RafeeqRegisterPage() {
                             }
                             className="size-4 rounded border-slate-300"
                           />
-                          Same as calling number
+                          {t("Same as calling number")}
                         </label>
                       </div>
                       <Input
@@ -490,7 +501,7 @@ function RafeeqRegisterPage() {
                       />
                       {fieldErrors.whatsappPhone && (
                         <p className="text-xs text-destructive">
-                          {fieldErrors.whatsappPhone}
+                          {t(fieldErrors.whatsappPhone)}
                         </p>
                       )}
                     </div>
@@ -500,50 +511,52 @@ function RafeeqRegisterPage() {
                 {/* Group 2 */}
                 <div className="space-y-4">
                   <h2 className="border-b border-slate-200 pb-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#0B4F32]">
-                    2. Residential Address &amp; Nearest Mosque
+                    {t("2. Residential Address & Nearest Mosque")}
                   </h2>
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     <div className="space-y-1.5">
                       <Label className="text-sm font-semibold">
-                        6. State / Union Territory *
+                        {t("6. State / Union Territory *")}
                       </Label>
                       <Select
                         value={form.state}
                         onValueChange={(val) => updateField("state", val)}
                       >
                         <SelectTrigger className="h-10 w-full text-sm">
-                          <SelectValue placeholder="Select your state" />
+                          <SelectValue placeholder={t("Select your state")} />
                         </SelectTrigger>
                         <SelectContent>
                           {INDIAN_STATES.map((st) => (
                             <SelectItem key={st} value={st} className="text-sm">
-                              {st}
+                              {t(st)}
                             </SelectItem>
                           ))}
                         </SelectContent>
                       </Select>
                       {fieldErrors.state && (
                         <p className="text-xs text-destructive">
-                          {fieldErrors.state}
+                          {t(fieldErrors.state)}
                         </p>
                       )}
                     </div>
 
                     <div className="space-y-1.5">
                       <Label htmlFor="city" className="text-sm font-semibold">
-                        7. City / District *
+                        {t("7. City / District *")}
                       </Label>
                       <Input
                         id="city"
-                        placeholder="e.g., Bengaluru, New Delhi, Lucknow"
+                        placeholder={t(
+                          "e.g., Bengaluru, New Delhi, Lucknow",
+                        )}
                         value={form.city}
                         onChange={(e) => updateField("city", e.target.value)}
                         className="h-10 text-sm"
                       />
                       {fieldErrors.city && (
                         <p className="text-xs text-destructive">
-                          {fieldErrors.city}
+                          {t(fieldErrors.city)}
                         </p>
                       )}
                     </div>
@@ -553,20 +566,20 @@ function RafeeqRegisterPage() {
                         htmlFor="pincode"
                         className="text-sm font-semibold"
                       >
-                        8. Pincode *
+                        {t("8. Pincode *")}
                       </Label>
                       <Input
                         id="pincode"
                         inputMode="numeric"
                         maxLength={6}
-                        placeholder="6-digit pincode"
+                        placeholder={t("6-digit pincode")}
                         value={form.pincode}
                         onChange={(e) => updateField("pincode", e.target.value)}
                         className="h-10 text-sm"
                       />
                       {fieldErrors.pincode && (
                         <p className="text-xs text-destructive">
-                          {fieldErrors.pincode}
+                          {t(fieldErrors.pincode)}
                         </p>
                       )}
                     </div>
@@ -576,11 +589,11 @@ function RafeeqRegisterPage() {
                         htmlFor="areaName"
                         className="text-sm font-semibold"
                       >
-                        9. Area / Locality Name *
+                        {t("9. Area / Locality Name *")}
                       </Label>
                       <Input
                         id="areaName"
-                        placeholder="e.g., Shivajinagar, Okhla"
+                        placeholder={t("e.g., Shivajinagar, Okhla")}
                         value={form.areaName}
                         onChange={(e) =>
                           updateField("areaName", e.target.value)
@@ -589,7 +602,7 @@ function RafeeqRegisterPage() {
                       />
                       {fieldErrors.areaName && (
                         <p className="text-xs text-destructive">
-                          {fieldErrors.areaName}
+                          {t(fieldErrors.areaName)}
                         </p>
                       )}
                     </div>
@@ -599,11 +612,11 @@ function RafeeqRegisterPage() {
                         htmlFor="streetName"
                         className="text-sm font-semibold"
                       >
-                        10. Street / Mohalla Name *
+                        {t("10. Street / Mohalla Name *")}
                       </Label>
                       <Input
                         id="streetName"
-                        placeholder="House / Street / Landmark"
+                        placeholder={t("House / Street / Landmark")}
                         value={form.streetName}
                         onChange={(e) =>
                           updateField("streetName", e.target.value)
@@ -612,7 +625,7 @@ function RafeeqRegisterPage() {
                       />
                       {fieldErrors.streetName && (
                         <p className="text-xs text-destructive">
-                          {fieldErrors.streetName}
+                          {t(fieldErrors.streetName)}
                         </p>
                       )}
                     </div>
@@ -622,11 +635,11 @@ function RafeeqRegisterPage() {
                         htmlFor="nearestMosque"
                         className="text-sm font-semibold"
                       >
-                        11. Nearest Mosque *
+                        {t("11. Nearest Mosque *")}
                       </Label>
                       <Input
                         id="nearestMosque"
-                        placeholder="Name of your nearest Masjid"
+                        placeholder={t("Name of your nearest Masjid")}
                         value={form.nearestMosque}
                         onChange={(e) =>
                           updateField("nearestMosque", e.target.value)
@@ -635,7 +648,7 @@ function RafeeqRegisterPage() {
                       />
                       {fieldErrors.nearestMosque && (
                         <p className="text-xs text-destructive">
-                          {fieldErrors.nearestMosque}
+                          {t(fieldErrors.nearestMosque)}
                         </p>
                       )}
                     </div>
@@ -645,13 +658,13 @@ function RafeeqRegisterPage() {
                 {/* Group 3 */}
                 <div className="space-y-4">
                   <h2 className="border-b border-slate-200 pb-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#0B4F32]">
-                    3. Membership, Profession &amp; Contribution
+                    {t("3. Membership, Profession & Contribution")}
                   </h2>
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     <div className="space-y-1.5">
                       <Label className="text-sm font-semibold">
-                        12. Are you an existing JUH Member? *
+                        {t("12. Are you an existing JUH Member? *")}
                       </Label>
                       <Select
                         value={form.isExistingJuhMember}
@@ -664,30 +677,30 @@ function RafeeqRegisterPage() {
                         </SelectTrigger>
                         <SelectContent>
                           <SelectItem value="Yes" className="text-sm">
-                            Yes
+                            {t("Yes")}
                           </SelectItem>
                           <SelectItem value="No" className="text-sm">
-                            No
+                            {t("No")}
                           </SelectItem>
                         </SelectContent>
                       </Select>
                       {fieldErrors.isExistingJuhMember && (
                         <p className="text-xs text-destructive">
-                          {fieldErrors.isExistingJuhMember}
+                          {t(fieldErrors.isExistingJuhMember)}
                         </p>
                       )}
                     </div>
 
                     <div className="space-y-1.5">
                       <Label className="text-sm font-semibold">
-                        13. Profession *
+                        {t("13. Profession *")}
                       </Label>
                       <Select
                         value={form.profession}
                         onValueChange={(val) => updateField("profession", val)}
                       >
                         <SelectTrigger className="h-10 w-full text-sm">
-                          <SelectValue placeholder="Select profession" />
+                          <SelectValue placeholder={t("Select profession")} />
                         </SelectTrigger>
                         <SelectContent>
                           {PROFESSIONS.map((prof) => (
@@ -696,21 +709,21 @@ function RafeeqRegisterPage() {
                               value={prof}
                               className="text-sm"
                             >
-                              {prof}
+                              {t(prof)}
                             </SelectItem>
                           ))}
                         </SelectContent>
                       </Select>
                       {fieldErrors.profession && (
                         <p className="text-xs text-destructive">
-                          {fieldErrors.profession}
+                          {t(fieldErrors.profession)}
                         </p>
                       )}
                     </div>
 
                     <div className="space-y-1.5">
                       <Label className="text-sm font-semibold">
-                        14. Highest Qualification *
+                        {t("14. Highest Qualification *")}
                       </Label>
                       <Select
                         value={form.qualification}
@@ -719,7 +732,9 @@ function RafeeqRegisterPage() {
                         }
                       >
                         <SelectTrigger className="h-10 w-full text-sm">
-                          <SelectValue placeholder="Select qualification" />
+                          <SelectValue
+                            placeholder={t("Select qualification")}
+                          />
                         </SelectTrigger>
                         <SelectContent>
                           {QUALIFICATIONS.map((qual) => (
@@ -728,26 +743,26 @@ function RafeeqRegisterPage() {
                               value={qual}
                               className="text-sm"
                             >
-                              {qual}
+                              {t(qual)}
                             </SelectItem>
                           ))}
                         </SelectContent>
                       </Select>
                       {fieldErrors.qualification && (
                         <p className="text-xs text-destructive">
-                          {fieldErrors.qualification}
+                          {t(fieldErrors.qualification)}
                         </p>
                       )}
                     </div>
 
                     <div className="space-y-2 sm:col-span-2 lg:col-span-3 pt-1">
                       <p className="text-sm font-semibold text-slate-900">
-                        15. Willingness to Contribute *
+                        {t("15. Willingness to Contribute *")}
                       </p>
                       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div className="rounded-xl border border-slate-200 bg-[#F8F9F7] p-4 space-y-1.5">
                           <Label className="text-sm font-semibold text-slate-800">
-                            Willing to contribute your time?
+                            {t("Willing to contribute your time?")}
                           </Label>
                           <Select
                             value={form.willingToContributeTime}
@@ -760,23 +775,25 @@ function RafeeqRegisterPage() {
                             </SelectTrigger>
                             <SelectContent>
                               <SelectItem value="Yes" className="text-sm">
-                                Yes
+                                {t("Yes")}
                               </SelectItem>
                               <SelectItem value="No" className="text-sm">
-                                No
+                                {t("No")}
                               </SelectItem>
                             </SelectContent>
                           </Select>
                           {fieldErrors.willingToContributeTime && (
                             <p className="text-xs text-destructive">
-                              {fieldErrors.willingToContributeTime}
+                              {t(fieldErrors.willingToContributeTime)}
                             </p>
                           )}
                         </div>
 
                         <div className="rounded-xl border border-slate-200 bg-[#F8F9F7] p-4 space-y-1.5">
                           <Label className="text-sm font-semibold text-slate-800">
-                            Willing to contribute financially? (Minimum ₹50/month)
+                            {t(
+                              "Willing to contribute financially? (Minimum ₹50/month)",
+                            )}
                           </Label>
                           <Select
                             value={form.willingToContributeFinancially}
@@ -789,16 +806,16 @@ function RafeeqRegisterPage() {
                             </SelectTrigger>
                             <SelectContent>
                               <SelectItem value="Yes" className="text-sm">
-                                Yes (Minimum ₹50/month)
+                                {t("Yes (Minimum ₹50/month)")}
                               </SelectItem>
                               <SelectItem value="No" className="text-sm">
-                                No
+                                {t("No")}
                               </SelectItem>
                             </SelectContent>
                           </Select>
                           {fieldErrors.willingToContributeFinancially && (
                             <p className="text-xs text-destructive">
-                              {fieldErrors.willingToContributeFinancially}
+                              {t(fieldErrors.willingToContributeFinancially)}
                             </p>
                           )}
                         </div>
@@ -812,7 +829,7 @@ function RafeeqRegisterPage() {
                     role="alert"
                     className="rounded-lg bg-destructive/10 px-4 py-3 text-sm text-destructive"
                   >
-                    {submitError}
+                    {t(submitError)}
                   </p>
                 )}
 
@@ -825,10 +842,10 @@ function RafeeqRegisterPage() {
                     {submitting ? (
                       <>
                         <Loader2 className="mr-2 size-4 animate-spin" />
-                        Submitting Registration...
+                        {t("Submitting Registration...")}
                       </>
                     ) : (
-                      "Submit Rafeeq Volunteer Registration"
+                      t("Submit Rafiq Volunteer Registration")
                     )}
                   </Button>
                 </div>
@@ -842,8 +859,9 @@ function RafeeqRegisterPage() {
       <footer className="mt-auto bg-[#073822] text-emerald-100/85 border-t border-emerald-900">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 px-4 py-5 text-xs sm:text-sm sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4 sm:px-6 lg:px-8">
           <p>
-            © {new Date().getFullYear()} {settings.orgSubtitle} —{" "}
-            {settings.portalTitle}. All rights reserved.
+            © {new Date().getFullYear()} {t(settings.orgSubtitle)} —{" "}
+            {t(settings.portalTitle)}
+            {t(" All rights reserved.")}
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span>{settings.address}</span>
@@ -867,7 +885,7 @@ function RafeeqRegisterPage() {
               to="/dashboard"
               className="font-semibold text-[#E6C65C] hover:underline"
             >
-              Member Portal →
+              {t("Member Portal →")}
             </Link>
           </div>
         </div>
