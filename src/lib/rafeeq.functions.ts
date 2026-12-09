@@ -27,9 +27,6 @@ export interface RafeeqRegistration {
 export const registerRafeeq = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => rafeeqSchema.parse(input))
   .handler(async ({ data }) => {
-    const { error } = await (
-      supabase.from("rafeeq_registrations") as any
-    ).insert({
     const id = crypto.randomUUID();
     const { error } = await (supabase.from("rafeeq_registrations") as any).insert({
       id,
@@ -49,20 +46,11 @@ export const registerRafeeq = createServerFn({ method: "POST" })
       profession: data.profession || null,
       qualification: data.qualification || null,
       willing_to_contribute_time: data.willingToContributeTime === "Yes",
-      willing_to_contribute_financially:
-        data.willingToContributeFinancially === "Yes",
       willing_to_contribute_financially: data.willingToContributeFinancially === "Yes",
     });
 
     if (error) {
       console.error("[registerRafeeq] insert failed:", error);
-      throw new Error(
-        error.message ||
-          "We could not save your registration right now. Please try again.",
-      );
-    }
-
-    return { ok: true };
       throw new Error(error.message || "We could not save your registration right now. Please try again.");
     }
 
