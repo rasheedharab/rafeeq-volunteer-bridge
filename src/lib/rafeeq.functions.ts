@@ -31,6 +31,7 @@ export const registerRafeeq = createServerFn({ method: "POST" })
     const { error } = await (
       supabase.from("rafeeq_registrations") as any
     ).insert({
+    const { error } = await (supabase.from("rafeeq_registrations") as any).insert({
       id,
       full_name: data.fullName,
       email: data.email || null,
@@ -50,6 +51,7 @@ export const registerRafeeq = createServerFn({ method: "POST" })
       willing_to_contribute_time: data.willingToContributeTime === "Yes",
       willing_to_contribute_financially:
         data.willingToContributeFinancially === "Yes",
+      willing_to_contribute_financially: data.willingToContributeFinancially === "Yes",
     });
 
     if (error) {
@@ -58,6 +60,7 @@ export const registerRafeeq = createServerFn({ method: "POST" })
         error.message ||
           "We could not save your registration right now. Please try again.",
       );
+      throw new Error(error.message || "We could not save your registration right now. Please try again.");
     }
 
     return { ok: true as const, id };
