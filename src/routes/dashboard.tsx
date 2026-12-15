@@ -381,10 +381,6 @@ function RafeeqDashboardPage() {
             : {}),
         },
       );
-      const { data, error: fnError } = await supabaseClient.functions.invoke("create-admin", {
-        body: { action: "delete", user_id: account.user_id },
-        ...(accessToken ? { headers: { Authorization: `Bearer ${accessToken}` } } : {}),
-      });
 
       if (fnError || data?.error) {
         let detailedMessage = data?.error || fnError?.message || "";
