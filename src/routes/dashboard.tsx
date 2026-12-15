@@ -372,6 +372,15 @@ function RafeeqDashboardPage() {
       const { data: sessionData } = await supabaseClient.auth.getSession();
       const accessToken = sessionData.session?.access_token;
 
+      const { data, error: fnError } = await supabaseClient.functions.invoke(
+        "create-admin",
+        {
+          body: { action: "delete", user_id: account.user_id },
+          ...(accessToken
+            ? { headers: { Authorization: `Bearer ${accessToken}` } }
+            : {}),
+        },
+      );
       const { data, error: fnError } = await supabaseClient.functions.invoke("create-admin", {
         body: { action: "delete", user_id: account.user_id },
         ...(accessToken ? { headers: { Authorization: `Bearer ${accessToken}` } } : {}),
